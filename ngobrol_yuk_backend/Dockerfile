@@ -8,5 +8,5 @@ RUN go build -o ngobrolyuk main.go
 FROM alpine:latest
 WORKDIR /app
 COPY --from=builder /app/ngobrolyuk .
-EXPOSE 8080
+EXPOSE 8000
 CMD ["./ngobrolyuk"]
