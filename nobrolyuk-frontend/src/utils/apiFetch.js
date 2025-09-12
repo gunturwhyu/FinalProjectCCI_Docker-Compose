@@ -1,6 +1,6 @@
 // utils/apiFetch.js
 
-const BASE_URL = "http://103.197.188.220:8080";
+const BASE_URL = "http://103.197.188.220:8000";
 const apiFetch = async (path, options = {}) => {
   const config = {
     ...options,
