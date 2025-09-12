@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import apiFetch from "../utils/apiFetch";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -16,18 +17,11 @@ function Login() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:8080/api/v1/auth/login", {
+      // apiFetch already returns parsed JSON data
+      const data = await apiFetch("/api/v1/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ email, password }),
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || data.message || "Invalid credentials");
-      }
 
       console.log("✅ Login successful:", data);
 

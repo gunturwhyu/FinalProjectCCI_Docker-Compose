@@ -43,7 +43,7 @@ func main() {
 	routes.SetupRoutes(app)
 
 	// Get port from environment
-	port := config.GetEnvWithDefault("PORT", "8080")
+	port := config.GetEnvWithDefault("PORT", "8000")
 
 	// Setup graceful shutdown
 	c := make(chan os.Signal, 1)

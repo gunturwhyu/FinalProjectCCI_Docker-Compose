@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import apiFetch from "../utils/apiFetch"; 
 
 function Register() {
   const [name, setName] = useState("");
@@ -12,41 +13,36 @@ function Register() {
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
-  e.preventDefault();
-  setLoading(true);
-  setError("");
+    e.preventDefault();
+    setLoading(true);
+    setError("");
 
-  if (password !== confirmPassword) {
-    setError("Kata sandi tidak cocok");
-    setLoading(false);
-    return;
-  }
-
-  try {
-    const res = await fetch("/api/v1/auth/register", {
-      method: "POST",
-      credentials: "include", 
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ username: name, email, password }),
-    });
-
-    const data = await res.json(); 
-
-    if (!res.ok) {
-      throw new Error(data.message || "Gagal mendaftar");
+    if (password !== confirmPassword) {
+      setError("Kata sandi tidak cocok");
+      setLoading(false);
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Kata sandi tidak cocok");
+      setLoading(false);
+      return;
     }
 
-    console.log("✅ Register successful:", data);
-    navigate("/login");
-  } catch (err) {
-    console.error(err);
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-};
+    try {
+      const data = await apiFetch("/api/v1/auth/register", {
+        method: "POST",
+        body: JSON.stringify({ username: name, email, password }),
+      });
+
+      console.log("✅ Register successful:", data);
+      navigate("/login");
+    } catch (err) {
+      console.error(err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
@@ -67,15 +63,18 @@ function Register() {
           <h1
             className="text-3xl font-bold text-transparent bg-clip-text"
             style={{
-              backgroundImage: 'linear-gradient(90deg, #4FACFE 0%, #00F2FE 40%, #8B5CF6 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundSize: '200% auto',
-              animation: 'textShine 4s linear infinite',
+              backgroundImage:
+                "linear-gradient(90deg, #4FACFE 0%, #00F2FE 40%, #8B5CF6 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundSize: "200% auto",
+              animation: "textShine 4s linear infinite",
             }}
           >
             Ngobrol.Yuk
           </h1>
-          <p className="text-sm text-gray-600 mt-1">Daftar untuk memulai obrolan</p>
+          <p className="text-sm text-gray-600 mt-1">
+            Daftar untuk memulai obrolan
+          </p>
         </div>
 
         {/* Error Message */}
@@ -89,7 +88,10 @@ function Register() {
         <form onSubmit={handleRegister} className="space-y-5">
           {/* Full Name */}
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Username
             </label>
             <input
@@ -105,7 +107,10 @@ function Register() {
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Alamat Email
             </label>
             <input
@@ -121,7 +126,10 @@ function Register() {
 
           {/* Password */}
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Kata Sandi
             </label>
             <input
@@ -137,7 +145,10 @@ function Register() {
 
           {/* Confirm Password */}
           <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="confirmPassword"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Konfirmasi Kata Sandi
             </label>
             <input
@@ -164,7 +175,10 @@ function Register() {
         {/* Login Link */}
         <p className="mt-6 text-center text-sm text-gray-600">
           Sudah punya akun?{" "}
-          <a href="/login" className="font-medium text-blue-600 hover:underline">
+          <a
+            href="/login"
+            className="font-medium text-blue-600 hover:underline"
+          >
             Masuk di sini
           </a>
         </p>
