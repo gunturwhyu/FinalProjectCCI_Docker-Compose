@@ -16,12 +16,12 @@ services:
     build: ./ngobrol_yuk_backend
     container_name: backend-service
     ports:
-      - "8080:8080"
+      - "8000:8000"
     environment:
       # Variabel environment yang dibutuhkan oleh backend
       - MONGO_URI=mongodb://mongo:27017/ngobrolyuk
       - JWT_SECRET=ganti_dengan_secret_key_yang_aman_dan_panjang
-      - PORT=8080
+      - PORT=8000
     depends_on:
       - mongo
 
